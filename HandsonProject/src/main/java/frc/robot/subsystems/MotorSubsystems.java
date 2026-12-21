@@ -8,6 +8,7 @@ import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
 import com.revrobotics.spark.config.SparkMaxConfig;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 
 public class MotorSubsystems extends SubsystemBase {
     private final SparkMax motor = new SparkMax(1, MotorType.kBrushless);
@@ -45,5 +46,8 @@ public class MotorSubsystems extends SubsystemBase {
 
     @Override
     public void periodic() {
+        SmartDashboard.putNumber("Motor/AppliedOutput", motor.getAppliedOutput());
+        SmartDashboard.putNumber("Motor/SetSpeed", motor.get());
+        SmartDashboard.putNumber("Motor/VelocityRPM", motor.getEncoder().getVelocity());
     }
 }
