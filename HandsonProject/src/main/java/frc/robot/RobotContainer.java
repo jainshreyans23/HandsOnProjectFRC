@@ -51,6 +51,8 @@ public class RobotContainer {
     // cancelling on release.
     m_driverController.y().whileTrue(motorSubsystem.runForwardCommand());
     m_driverController.a().whileTrue(motorSubsystem.runReverseCommand());
+    m_driverController.x().onTrue(motorSubsystem.goToPositionCommand(10.0));
+    m_driverController.b().onTrue(motorSubsystem.runOnce(motorSubsystem::resetEncoder));
   }
 
   /**
